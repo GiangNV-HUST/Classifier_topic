@@ -1,0 +1,11 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# Install dependencies
+RUN pip install --no-cache-dir discord.py httpx python-dotenv
+
+# Copy project code
+COPY deploy/ /app/deploy/
+
+CMD ["python", "-m", "deploy.discord_bot"]

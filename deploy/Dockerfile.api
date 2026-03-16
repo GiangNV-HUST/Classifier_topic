@@ -1,0 +1,17 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# Install deploy dependencies only (no torch needed for API)
+COPY deploy/requirements.txt /app/deploy/requirements.txt
+RUN pip install --no-cache-dir -r deploy/requirements.txt
+
+# Copy project code
+COPY config.py /app/config.py
+COPY src/ /app/src/
+COPY scripts/ /app/scripts/
+COPY deploy/ /app/deploy/
+
+EXPOSE 8000
+
+CMD ["uvicorn", "deploy.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
